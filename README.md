@@ -18,7 +18,7 @@ polarity inversion, and a **retention map** predicts where lesions are erased.
 | 1 | **Location outweighs the enhancer.** The site explains 60% of the variance in retention, and the enhancer explains 3.8%. | Fig. 2a |
 | 2 | **Erasure is predictable, but not from uncertainty.** The retention map reaches AUROC 0.75–0.84 in every cohort. Intensity-error QA and ensemble s.d. score below chance. | Fig. 2b, Table 2 |
 | 3 | **Cross-contrast synthesis inverts polarity.** Synthesised T1 takes lesion polarity from the T2 input. It inverts 83–92% of synthetic lesions and 82–97% of real MS lesions that are bright in both T1 and T2. | Fig. 3, Table 3 |
-| 4 | **Global metrics select the wrong enhancers.** Selecting by SynthSeg Dice picks enhancers that erase 13–16 pp more synthetic lesions and 13–24 pp more real MS lesions. | Fig. 4, Fig. 5 |
+| 4 | **Global metrics select the wrong enhancers.** Selecting by SynthSeg Dice selects enhancers that erase 13–16 pp more synthetic lesions and 13–24 pp more real MS lesions. | Fig. 4, App. E (Fig. 5) |
 
 Validation covers 12 enhancer configurations (36 models) and 69 held-out subjects from five public
 cohorts. The framework's assumptions are checked against acquired 64 mT anatomy, an independent
@@ -34,6 +34,7 @@ and GAMBAS models.
 ```
 ulfkit/          data access, networks, metrics, training loop, volume preprocessing
 exp/             experiments (one script per analysis) and the drivers run_*.sh
+tests/           reproduction checks for the seed-averaging and selection scripts (App. J)
 splits/          subject split of the development cohort (seed 0, age-stratified)
 paper/figures/   scripts that write every table, plot and image tile of the paper from out_public/
 assets/          rendered figures for this README
