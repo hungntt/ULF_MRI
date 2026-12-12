@@ -29,7 +29,7 @@ from tikzplot import preamble, close, Axes          # shared Nature-style scaffo
 OUT = os.environ.get("ULF_OUT", "./out_public")
 W = 15.24                                             # MIDL \textwidth = 433.62 pt
 COHORTS = [("test", "OpenNeuro"), ("ext_v5", "Zenodo"), ("pub3t_unc", "UNC"),
-           ("pub3t_penn", "Penn (patients)"), ("pub3t_hip", "Hippocampal")]
+           ("pub3t_penn", "Penn"), ("pub3t_hip", "Hippocampal")]
 
 
 def frame(ax, pfx, xt, yt, xf="{:g}", yf="{:g}"):
@@ -79,7 +79,7 @@ def fig2_where():
     v_site = M.shape[1] * ((M.mean(1) - g) ** 2).sum() / ss_tot
     v_arch = M.shape[0] * ((M.mean(0) - g) ** 2).sum() / ss_tot
     order = np.argsort(M.mean(1))
-    s.append(rf"\{pfx}head{{0}}{{{TITLE}}}{{a}}{{Where beats which}}")
+    s.append(rf"\{pfx}head{{0}}{{{TITLE}}}{{a}}{{Retention across lesion sites}}")
     ax = Axes(0.95, 7.05, 0.78, TOP, 0.5, n + 0.5, -0.5, 1.25)
     s.append(frame(ax, pfx, [1, 100, 200], [0.0, 0.5, 1.0], "{:g}", "{:.1f}"))
     s.append(rf"\node[note] at ({(ax.x0 + ax.x1) / 2:.3f},0.30) {{Lesion site, ranked by mean retention ({n} sites)}};")
@@ -94,7 +94,7 @@ def fig2_where():
              rf"between sites: \textbf{{{100 * v_site:.0f}\%}}\\between enhancers: \textbf{{{100 * v_arch:.1f}\%}}\\"
              rf"dashed: erasure threshold, $\mathcal{{R}}$ = 0.25}};")
     # ---- b: AUROC for erasure per cohort
-    s.append(rf"\{pfx}head{{7.75}}{{{TITLE}}}{{b}}{{Predicting erasure in every cohort}}")
+    s.append(rf"\{pfx}head{{7.75}}{{{TITLE}}}{{b}}{{Erasure prediction by cohort}}")
     ext = J("d3external_summary")
     bx = Axes(10.15, 15.10, 0.78, TOP, 0.30, 1.00, 0, 1)
     s.append(frame(bx, pfx, [0.3, 0.5, 0.7, 0.9], [], "{:.1f}", "{:g}"))
@@ -116,7 +116,7 @@ def fig2_where():
                       ("dot", f"{pfx}Gray", "Lesion radius alone", 2.75),
                       ("dot", f"{pfx}Bad", "Intensity-error QA", 2.55),
                       ("dot", f"{pfx}B", "Deep-ensemble s.d.", 2.6),
-                      ("line", f"{pfx}Gray", "Range over six enhancers (a)", 3.0)], -0.40, 0.0)
+                      ("line", f"{pfx}Gray", "Range over enhancers", 3.0)], -0.40, 0.0)
     s.append(close())
     return "\n".join(s), dict(v_site=v_site, v_arch=v_arch, n_sites=n)
 
@@ -145,7 +145,7 @@ def fig3_polarity():
     s = [pre]
     meta = json.load(open(f"{HERE}/tiles_pub/pol_meta.json"))
     # ---- a: tiles
-    s.append(rf"\{pfx}head{{0}}{{{TITLE}}}{{a}}{{One lesion, two T1 polarities}}")
+    s.append(rf"\{pfx}head{{0}}{{{TITLE}}}{{a}}{{Example of polarity inversion}}")
     s.append(f"\\fill[{pfx}Band] (0,{TOP - BH:.3f}) rectangle (6.95,{TOP:.3f});")
     T, xs = 1.18, [2.06 + 1.33 * k for k in range(4)]
     for x, t in zip(xs, ["3T T1\\\\(truth)", "64mT T1\\\\input", "64mT T2\\\\input", "Synthesised\\\\3T T1"]):
@@ -166,7 +166,7 @@ def fig3_polarity():
     s.append(f"\\node[noteL, anchor=north west] at (1.31,0.20) {{Scale $\\pm$0.25 for 3T, $\\pm$0.08 for 64mT and synthesised}};")
     # ---- b: fitted weights per cohort
     c = J("d3coupling")["splits"]
-    s.append(rf"\{pfx}head{{7.25}}{{{TITLE}}}{{b}}{{What the synthesised T1 follows}}")
+    s.append(rf"\{pfx}head{{7.25}}{{{TITLE}}}{{b}}{{Synthesised T1 response}}")
     bx = Axes(9.10, 11.45, 0.78, TOP - 0.10, -0.30, 0.10, 0, 1)
     s.append(frame(bx, pfx, [-0.3, -0.2, -0.1, 0.0, 0.1], [], "{:.1f}", "{:g}"))
     s.append(f"\\draw[line, {pfx}Ink, dash pattern=on 1.4pt off 1.1pt] ({bx.X(0):.3f},{bx.y0:.3f}) -- ({bx.X(0):.3f},{bx.y1:.3f});")
@@ -183,7 +183,7 @@ def fig3_polarity():
             s.append(f"\\draw[line width=0.6pt, draw={col}] ({bx.X(ci[0]):.3f},{y:.3f}) -- ({bx.X(ci[1]):.3f},{y:.3f});")
             s.append(f"\\node[dot, fill={fill}, draw={col}, line width=0.6pt] at ({bx.X(v):.3f},{y:.3f}) {{}};")
     # ---- c: wrong-sign rate vs f (T2-bright lesions), routes A, B, C
-    s.append(rf"\{pfx}head{{11.95}}{{{TITLE}}}{{c}}{{Wrong sign is a step}}")
+    s.append(rf"\{pfx}head{{11.95}}{{{TITLE}}}{{c}}{{Wrong-sign rate}}")
     cx = Axes(12.70, 15.10, 0.78, TOP - 0.10, -1.08, 1.08, 0, 100)
     s.append(frame(cx, pfx, [-1, 0, 1], [0, 50, 100], "{:g}", "{:g}"))
     s.append(rf"\node[note] at ({(cx.x0 + cx.x1) / 2:.3f},0.30) {{T1 / T2 lesion contrast ratio $f$}};")
@@ -263,7 +263,7 @@ def fig4_select():
         s.append(rf"\node[noteL, anchor={anc}] at ({lx:.3f},{ax.y1:.3f}) "
                  rf"{{Spearman $\rho$ = {fm(q['rho'])}\\95\% CI {fm(q['lo'])} to {fm(q['hi'])}}};")
     # ---- c: erased by the enhancer each score selects
-    s.append(rf"\{pfx}head{{10.30}}{{{TITLE}}}{{c}}{{Lesions erased by the pick}}")
+    s.append(rf"\{pfx}head{{10.30}}{{{TITLE}}}{{c}}{{Erased by selected enhancer}}")
     bx = Axes(11.15, 15.10, 0.92, TOP, -0.5, 2.5, 0, 100)
     s.append(bx.frame(pfx, [], [0, 50, 100], "{:g}", "{:g}"))
     s.append(rf"\node[note, rotate=90] at (10.55,{(bx.y0 + bx.y1) / 2:.3f}) {{Erased (\%)}};")
@@ -279,9 +279,9 @@ def fig4_select():
             s.append(f"\\fill[{col}] ({xc - bw / 2:.3f},{bx.y0:.3f}) rectangle ({xc + bw / 2:.3f},{bx.Y(v):.3f});")
             s.append(f"\\node[note, above=0.6pt, font=\\sffamily\\fontsize{{5}}{{6}}\\selectfont] at ({xc:.3f},{bx.Y(v):.3f}) {{{v:.0f}}};")
     s += legend(pfx, [("dot", f"{pfx}A", "pix2pix (best retention)", 3.35),
-                      ("dot", f"{pfx}OK", "Corpus-pretrained (SynthSeg's pick)", 4.45),
+                      ("dot", f"{pfx}OK", "Corpus-pretrained (SynthSeg-selected)", 4.45),
                       ("dot", f"{pfx}Bad", "U-Net $L_1$+SSIM", 2.45),
-                      ("dot", f"{pfx}Gray", "Other / SSIM's pick (c)", 3.0),
+                      ("dot", f"{pfx}Gray", "Other / SSIM-selected (c)", 3.0),
                       ("ring", f"{pfx}Gray", "single run", 1.6)], -0.40, 0.0)
     s.append(close())
     return "\n".join(s)

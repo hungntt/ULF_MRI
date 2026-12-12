@@ -83,7 +83,7 @@ bash exp/run_review_D.sh          # SynthSR, SuperSynth, GAMBAS
 bash exp/run_offlesion.sh         # off-lesion structure
 ULF_DATA=datasets/npy_public ULF_OUT=out_public python -I exp/d3coupling.py   # T1/T2 contrast sweep
 
-# 3b. seed averaging, selection checks and baselines (App. I); same environment variables as above
+# 3b. seed averaging, selection checks and baselines (App. J); same environment variables as above
 python -I exp/coauthor_stats.py          # seed-averaged retention, cross-fitted selection, leave-family-out,
                                          # metric association, subject bootstrap (from the d3stage rows)
 bash exp/run_coauthor_kscale.sh          # erasure under k-scaled D, all 36 models, both input arms (GPU)
@@ -97,8 +97,8 @@ python -I exp/audit_ties.py && python -I exp/registry_table.py && python -I exp/
 
 # 4. tables, plots and tiles of the paper
 ULF_OUT=out_public python -I paper/figures/make_tabs_pub.py      # Tables 2-3, App. B-D
-ULF_OUT=out_public python -I paper/figures/make_tabs_review.py   # App. F-H, J-K
-ULF_OUT=out_public python -I paper/figures/make_tabs_coauthor.py # App. I
+ULF_OUT=out_public python -I paper/figures/make_tabs_review.py   # App. F, G, I, K, L
+ULF_OUT=out_public python -I paper/figures/make_tabs_coauthor.py # App. J
 ULF_OUT=out_public python -I paper/figures/make_plots_pub.py     # Figs. 2-4 (data panels)
 ULF_OUT=out_public ULF_DATA=datasets/npy_public python -I paper/figures/fig_tiles_pub.py           # Fig. 1 tiles
 ULF_OUT=out_public ULF_DATA=datasets/npy_public python -I paper/figures/fig_polarity_tiles_pub.py  # Fig. 3a tiles
@@ -112,7 +112,7 @@ diffusion).
 
 Trained checkpoints will be released with the camera-ready version.
 
-`tests/` holds reproduction checks for the App. I scripts (`python -m pytest tests` from the repository root, with
+`tests/` holds reproduction checks for the App. J scripts (`python -m pytest tests` from the repository root, with
 `ULF_DATA=datasets/npy_public ULF_OUT=out_public ULF_SCRATCH=datasets/scratch_public`). They compare each rerun with
 the stored outputs, for example the k = 1 replay against the `d3stage` rows. LoHiResGAN's forward pass was not
 deterministic on the GPU used (identical calls differed by up to 0.023), so it is compared on pooled values.

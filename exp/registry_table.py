@@ -28,7 +28,7 @@ ANALYSES = {
     "zoo": dict(label="Zoo, selection and metric correlation", src="d3zoo_T2.json",
                 paper="Sec. 4 selection, Fig. 4, Table sites; rho over 12 configurations, seeds averaged"),
     "stage": dict(label="Stage-wise retention, seed-averaged analyses", src="d3stage_rows_test_T2.meta.json",
-                  paper="App. operator; App. I"),
+                  paper="App. operator; App. J"),
     "offlesion": dict(label="Off-lesion structure", src="d3offlesion_T2.json",
                       paper="App. off-lesion (per configuration over its seeds)"),
     "robust": dict(label="Robustness of measurement choices", src="d3robust_rows_std_test_T2.npz",

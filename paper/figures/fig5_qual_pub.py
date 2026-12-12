@@ -1,7 +1,7 @@
 """Qualitative figure for the MIDL paper (fig5_qual_pub_tikz.tex): the same lesion through three enhancers.
 
 Columns: 3T reference, acquired 64 mT input, then pix2pix (best retention), the corpus-calibrated
-U-Net (SynthSeg Dice's pick) and U-Net L1+SSIM (lowest retention), first-seed models from
+U-Net (SynthSeg Dice-selected) and U-Net L1+SSIM (lowest retention), first-seed models from
 out_public/. Rows: the enhanced whole slice, a zoom on the inserted lesion, and the lesion difference.
 Every enhancer receives the ACQUIRED 64 mT slab of a locked OpenNeuro test subject plus D's local
 response to the lesion (exp/d3detreal.lesion_input, the acquired-input arm of the agreement check),
@@ -31,7 +31,7 @@ from fig_tiles_pub import diverging, gray, brain_box, save, TILES
 
 OUT = os.environ.get("ULF_OUT", "./out_public")
 ENH = [("pix2pix", "cGAN / pix2pix s0", "base_pix2pix_T2", "unet_res", "best retention"),
-       ("Corpus-calibrated", "corpus-calibrated s0", "d1_learned_cal_T2", "unet_res", "SynthSeg's pick"),
+       ("Corpus-calibrated", "corpus-calibrated s0", "d1_learned_cal_T2", "unet_res", "SynthSeg-selected"),
        ("U-Net $L_1$+SSIM", "U-Net L1+SSIM s0", "base_unet_ssim_T2", "unet_res", "lowest retention")]
 R_PX, C, H = 3, 0.25, 16                 # 6 mm diameter, clear contrast, zoom half-width (px)
 LIM_3T, LIM_IN, LIM_OUT = 0.25, 0.08, 0.10
